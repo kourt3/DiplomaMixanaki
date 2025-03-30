@@ -7,6 +7,16 @@
         Sub Options(Str As String, Optional Correct As Boolean = False)
             Apanthseis.Add(New Apanthsh With {.Apanthsh = Str, .Correct = Correct})
         End Sub
+        ReadOnly Property Search_Correct As Integer
+            Get
+                For i = 0 To Apanthseis.Count - 1
+                    If Apanthseis(i).Correct = True Then
+                        Return i
+                    End If
+                Next
+                Return Nothing
+            End Get
+        End Property
         Public Class Apanthsh
             Dim id As Integer
             Public Apanthsh As String
@@ -15,6 +25,7 @@
     End Class
     Sub Main()
         Console.OutputEncoding = System.Text.Encoding.UTF8
+        Console.ResetColor()
         Dim Erwthsh(171) As Erwthsh
         Erwthsh(0) = New Erwthsh
         Erwthsh(0).NumQuest = 1
@@ -1291,7 +1302,9 @@
 
 
         Dim Choice As Integer
+
         While True
+            Dim Quests() As Erwthsh
             Console.Clear()
             Console.WriteLine("---------- / Menu \ --------")
             Console.WriteLine("1) Διάβασμα Ερωτήσεων")
@@ -1302,8 +1315,11 @@
             Choice = Console.ReadLine
             Select Case Choice
                 Case 1
-                    Menu_ReadQuestion(Erwthsh)
+                    Quests = Menu_Question(Erwthsh)
+                    Read_Start(Quests)
                 Case 2
+                    Quests = Menu_Question(Erwthsh)
+                    Test_Start(Quests)
                 Case 3
                     Exit While
                 Case Else
@@ -1313,7 +1329,7 @@
 
 
     End Sub
-    Sub Menu_ReadQuestion(Erwthseis() As Erwthsh)
+    Function Menu_Question(Erwthseis() As Erwthsh) As Erwthsh()
 
         While True
             Dim Selides(1) As Integer
@@ -1331,110 +1347,33 @@
             Console.WriteLine("Ναι(Υ),Όχι(Χ),Exit(E),Απο την Αρχή(ότι δίποτε):")
             Dim str As String = Console.ReadLine
             If str = "Y" Then
-                Quests = ErwthshRandom(Erwthseis)
+                Quests = Random_quest(Erwthseis)
             ElseIf str = "X" Then
+                GoTo Line1
             ElseIf str = "E" Then
-                Exit Sub
+                Return Nothing
             Else
                 Continue While
             End If
+Line1:
             Console.WriteLine("Θέλετε να ανακατέψω της Απάντησεις απο κάθε ερώτηση ?")
             Console.WriteLine("Ναι(Υ),Όχι(Χ),Exit(E),Απο την Αρχή(ότι δίποτε):")
             Dim str1 As String = Console.ReadLine
+
             If str1 = "Y" Then
-                Quests = AnakatemaAnswer(Quests)
-                KataSeira(Quests)
+                Return Random_Answers(Quests)
+
                 Exit While
             ElseIf str = "X" Then
-                KataSeira(Quests)
+                Return Quests
                 Exit While
             ElseIf str = "E" Then
-                Exit Sub
+                Return Nothing
             Else
                 Continue While
             End If
 
         End While
-
-    End Sub
-    Function SelidesErwthsewn(Erwthseis() As Erwthsh, Selides() As Integer) As Erwthsh()
-        Dim Quests(Selides(1) - Selides(0)) As Erwthsh
-        Dim index As Integer = 0
-        For i = Selides(0) To Selides(1)
-            Quests(index) = Erwthseis(i)
-            index += 1
-        Next
-        Return Quests
+        Return Nothing
     End Function
-    Function AnakatemaAnswer(ByRef QuestLink() As Erwthsh) As Erwthsh()
-        Dim Index As Integer
-        Dim Answer As Erwthsh.Apanthsh
-        Dim Erwthseis(QuestLink.Count - 1) As Erwthsh
-        Randomize()
-        For i = 0 To QuestLink.Count - 1
-            For j = 0 To QuestLink(i).Apanthseis.Count - 1
-                Index = Int(QuestLink(i).Apanthseis.Count * Rnd())
-
-                Answer = QuestLink(i).Apanthseis(j)
-                QuestLink(i).Apanthseis(j) = QuestLink(i).Apanthseis(Index)
-                QuestLink(i).Apanthseis(Index) = Answer
-
-            Next
-            Erwthseis(i) = QuestLink(i)
-        Next
-        Return Erwthseis
-    End Function
-    Function ErwthshRandom(QuestLink() As Erwthsh) As Erwthsh()
-        Dim index, indexQ As Integer
-        Dim Listindex As New List(Of Integer)
-        Dim ErwthseisRandom(QuestLink.Count - 1) As Erwthsh
-        Randomize()
-        While True
-            Do
-                index = Int((QuestLink.Count) * Rnd())
-            Loop Until Listindex.Contains(index) = False
-            Listindex.Add(index)
-            ErwthseisRandom(indexQ) = QuestLink(index)
-            indexQ += 1
-            If Listindex.Count - 1 = QuestLink.Count - 1 Then
-                Exit While
-            End If
-        End While
-        Return ErwthseisRandom
-    End Function
-    Sub ShowErwthshApanthseis(ErwthshLink As Erwthsh)
-        Console.ForegroundColor = ConsoleColor.Cyan
-        Console.WriteLine(ErwthshLink.Question)
-        Console.WriteLine()
-        Console.ForegroundColor = ConsoleColor.Yellow
-        Console.WriteLine("Απαντήσεις:")
-        Console.WriteLine()
-
-        For i = 0 To ErwthshLink.Apanthseis.Count - 1
-
-            If ErwthshLink.Apanthseis(i).Correct = True Then
-                Console.ForegroundColor = ConsoleColor.Green
-                Console.WriteLine(i + 1 & ") " & ErwthshLink.Apanthseis(i).Apanthsh & " (" & Char.ConvertFromUtf32(&H2713) & ")")
-            Else
-                Console.ForegroundColor = ConsoleColor.DarkRed
-                Console.WriteLine(i + 1 & ") " & ErwthshLink.Apanthseis(i).Apanthsh & " (" & Char.ConvertFromUtf32(&H2717) & ")")
-            End If
-
-            Console.ResetColor()
-        Next
-
-    End Sub
-    Sub KataSeira(Erwthseis() As Erwthsh)
-        For Each Erwthsh In Erwthseis
-            Console.Clear()
-            Console.WriteLine()
-            Console.WriteLine("---------------------------------------------/ Ερώτηση: " & Erwthsh.NumQuest & " \---------------------------------------------------------")
-            Console.WriteLine()
-            ShowErwthshApanthseis(Erwthsh)
-            Console.WriteLine()
-            Console.WriteLine("---------------------------------------------------------------------------------------------------------------------")
-            Console.ReadLine()
-        Next
-
-    End Sub
 End Module
