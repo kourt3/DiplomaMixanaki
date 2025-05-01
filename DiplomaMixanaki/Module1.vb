@@ -1,4 +1,4 @@
-﻿Module Module1
+﻿Public Module Module1
     Public Class Erwthsh
         Public id As Integer
         Public NumQuest As Integer
