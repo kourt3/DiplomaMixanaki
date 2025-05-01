@@ -11,6 +11,7 @@
             Console.ResetColor()
             Console.WriteLine()
             Test_Answers(Erwthsh)
+
             checkAnswers(index) = New Object() {Erwthsh, Int(Console.ReadLine) - 1}
             index += 1
         Next

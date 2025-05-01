@@ -52,15 +52,15 @@
         Erwthsh(3).NumQuest = 4
         Erwthsh(3).Question = "Το φως μιας δίτροχης μοτοσυκλέτας έχει χρώμα:"
         Erwthsh(3).Options("Πράσινο.")
-        Erwthsh(3).Options("Λευκό.")
-        Erwthsh(3).Options("Κοκκινο.", True)
+        Erwthsh(3).Options("Λευκό.", True)
+        Erwthsh(3).Options("Κοκκινο.")
 
         Erwthsh(4) = New Erwthsh
         Erwthsh(4).NumQuest = 5
         Erwthsh(4).Question = "Πότε έχουν τα ελαστικά της μοτοσυκλέτας καλύτερη απόδοση:"
         Erwthsh(4).Options("Όταν είναι κρύα.")
-        Erwthsh(4).Options("Όταν ζεσταθούν.")
-        Erwthsh(4).Options("Έχουν πάντα την ίδια απόδοση.", True)
+        Erwthsh(4).Options("Όταν ζεσταθούν.", True)
+        Erwthsh(4).Options("Έχουν πάντα την ίδια απόδοση.")
 
         Erwthsh(5) = New Erwthsh
         Erwthsh(5).NumQuest = 6
@@ -222,7 +222,7 @@
         Erwthsh(27).NumQuest = 28
         Erwthsh(27).Question = "Ποια θεωρείτε ασφαλέστερη θέση, όταν οδηγώντας το δίκυκλο σας, περιμένετε την αλλαγή του φωτεινού σηματοδότη σε διασταύρωση:"
         Erwthsh(27).Options("Το άκρο δεξιό μέρος του οδοστρώματος.")
-        Erwthsh(27).Options("Ανάμεσα σε δύο αυτοκίνητα,ώστε να προστατεύεσθε σε περίπτβση συγκρούσεως από πίσω.", True)
+        Erwthsh(27).Options("Ανάμεσα σε δύο αυτοκίνητα,ώστε να προστατεύεσθε σε περίπτωση συγκρούσεως από πίσω.", True)
         Erwthsh(27).Options("Όλες οι θέσεις είναι ίδιες.")
 
         Erwthsh(28) = New Erwthsh
@@ -741,7 +741,7 @@
         Erwthsh(100) = New Erwthsh
         Erwthsh(100).NumQuest = 101
         Erwthsh(100).Question = "Πότε μπορείτε να χρησημοποιήσετε ένα κινητό τηλέφωνο όταν βρίσκεσθε στη μοτοσυκλέτα:"
-        Erwthsh(100).Options("Όταν βρίσκεσθε ενα στάσει.", True)
+        Erwthsh(100).Options("Όταν βρίσκεσθε εν στάσει.", True)
         Erwthsh(100).Options("Όταν έχετε σύστημα, που αφήνει τα χέρια σας ελεύθερα, προσαρμοσμένο στο κράνος.")
         Erwthsh(100).Options("Όταν έχετε συνεπιβάτη για βοηθό.")
         Erwthsh(100).Options("Όταν έχετε αυτόματο μοτοποδήλατο.")
@@ -831,10 +831,10 @@
         Erwthsh(111) = New Erwthsh
         Erwthsh(111).NumQuest = 112
         Erwthsh(111).Question = "Ποια από τα ακόλουθα δεν θα σας κάνουν πιο ορατούς την ημέρα:"
-        Erwthsh(111).Options("Η χρήση ενός ρούχου με ανακλαστήρες.")
         Erwthsh(111).Options("Ένα μαύρο κράνος.", True)
         Erwthsh(111).Options("Ένα άσπρο κράνος.")
         Erwthsh(111).Options("Το άναμμα των φώτων.")
+        Erwthsh(111).Options("Η χρήση ενός ρούχου με ανακλαστήρες.")
 
         Erwthsh(112) = New Erwthsh
         Erwthsh(112).NumQuest = 113
@@ -1016,10 +1016,10 @@
         Erwthsh(135) = New Erwthsh
         Erwthsh(135).NumQuest = 136
         Erwthsh(135).Question = "Δεν πρέπει να οδηγείτε πίσω και πολύ κοντά σε ένα φορτηγό διότι:"
-        Erwthsh(135).Options("Το ρεύμα αέρα του φορτηγού θα σας ρίξει.")
         Erwthsh(135).Options("Θα αναπνέετε τα καυσαέριά του.")
-        Erwthsh(135).Options("Μειώνεται η ορατότητά σας εμπρός.", True)
+        Erwthsh(135).Options("Το ρεύμα αέρα του φορτηγού θα σας ρίξει.")
         Erwthsh(135).Options("Οι οδηγοί πίσω σας δεν θα μπορούν να σας δουν.")
+        Erwthsh(135).Options("Μειώνεται η ορατότητά σας εμπρός.", True)
 
         Erwthsh(136) = New Erwthsh
         Erwthsh(136).NumQuest = 137
@@ -1074,7 +1074,7 @@
         Erwthsh(142).Question = "Ποιες μορφές δρόμου δεν δημιουργούν κινδύνους ολισθήσεως:"
         Erwthsh(142).Options("Η λευκή διαγράμμιση.")
         Erwthsh(142).Options("Η λειωμένη πίσσα.")
-        Erwthsh(142).Options("Η στεγνή άσφαλτος.", True)
+        Erwthsh(142).Options("Η κίτρινη αντιολισθητική διαγράμμιση.", True)
 
         Erwthsh(143) = New Erwthsh
         Erwthsh(143).NumQuest = 144
